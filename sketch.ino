@@ -1,17 +1,15 @@
 const int BUTTON = 2;
-const int LED = 8;
+const int BUZZER = 8;
 
 void setup() {
   pinMode(BUTTON, INPUT_PULLUP);
-  pinMode(LED, OUTPUT);
+  pinMode(BUZZER, OUTPUT);
 }
 
 void loop() {
-  int state = digitalRead(BUTTON);
-
-  if (state == LOW) {
-    digitalWrite(LED, HIGH);
+  if (digitalRead(BUTTON) == LOW) {
+    tone(BUZZER, 1000);
   } else {
-    digitalWrite(LED, LOW);
+    noTone(BUZZER);
   }
 }
