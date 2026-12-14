@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "author": "Princess Greecianne M. Patindol",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": -175.8, "left": 50.8, "attrs": {} },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 58.2, "left": 76.2, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -82.45,
+      "left": 86.4,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -128.4,
+      "left": 147.8,
+      "attrs": { "color": "red", "flip": "1" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -82.45,
+      "left": 240,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -128.4,
+      "left": 196.2,
+      "attrs": { "color": "green", "flip": "1" }
+    }
+  ],
+  "connections": [
+    [ "bb1:tn.1", "uno:GND.1", "black", [ "v-0.1", "h-65.6", "v201.6", "h172.8" ] ],
+    [ "bb1:11t.a", "bb1:tn.9", "black", [ "v0" ] ],
+    [ "bb1:10t.a", "r1:2", "red", [ "v-9.6", "h-9.6", "v57.6", "h-19.2" ] ],
+    [ "led1:A", "bb1:10t.e", "", [ "$bb" ] ],
+    [ "led1:C", "bb1:11t.e", "", [ "$bb" ] ],
+    [ "uno:8", "r1:1", "red", [ "v-38.4", "h-191.6", "v-105.6" ] ],
+    [ "bb1:tn.13", "bb1:16t.a", "black", [ "v0" ] ],
+    [ "bb1:15t.a", "r2:1", "green", [ "v-9.6", "h-9.6", "v57.6", "h67.2" ] ],
+    [ "led2:A", "bb1:15t.e", "", [ "$bb" ] ],
+    [ "led2:C", "bb1:16t.e", "", [ "$bb" ] ],
+    [ "r2:2", "uno:9", "green", [ "v0", "h75.6", "v124.8", "h-144" ] ]
+  ],
+  "dependencies": {}
+}
