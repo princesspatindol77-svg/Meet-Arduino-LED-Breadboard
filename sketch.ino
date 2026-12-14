@@ -1,5 +1,17 @@
-void setup(){ pinMode(8,OUTPUT); pinMode(9,OUTPUT); }
-void loop(){
- digitalWrite(8,HIGH); digitalWrite(9,LOW); delay(1000);
- digitalWrite(8,LOW); digitalWrite(9,HIGH); delay(1000);
+const int BUTTON = 2;
+const int LED = 8;
+
+void setup() {
+  pinMode(BUTTON, INPUT_PULLUP);
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  int state = digitalRead(BUTTON);
+
+  if (state == LOW) {
+    digitalWrite(LED, HIGH);
+  } else {
+    digitalWrite(LED, LOW);
+  }
 }
